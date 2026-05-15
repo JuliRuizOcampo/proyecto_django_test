@@ -1,0 +1,163 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Proyecto Profesional{% endblock %}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        /* Paleta de colores Premium */
+        --primary: #3b82f6;      /* Un azul moderno y vibrante */
+        --primary-hover: #2563eb;
+        --bg-deep: #070a1a;       /* Fondo oscuro profundo */
+        --bg-panel: #111827;      /* Fondo de paneles */
+        --border-subtle: #1e293b;  /* Color de bordes suaves */
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;    /* Gris suave para textos secundarios */
+        --bg-btn-secondary: rgba(255, 255, 255, 0.05);
+      }
+
+      html, body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--bg-deep);
+        /* Sutil gradiente de fondo para dar profundidad */
+        background-image: 
+          radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 40%),
+          radial-gradient(at 100% 100%, rgba(11, 19, 41, 1) 0px, transparent 60%);
+        color: var(--text-main);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Clases de Utilidad Personalizadas */
+      .text-muted-soft {
+        color: var(--text-muted) !important;
+      }
+
+      .btn-primary-custom {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.6rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: background-color 0.2s;
+      }
+
+      .btn-primary-custom:hover {
+        background-color: var(--primary-hover);
+        color: white;
+      }
+
+      .btn-outline-custom {
+        background-color: transparent;
+        color: var(--text-main);
+        border: 1px solid var(--border-subtle);
+        padding: 0.6rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: border-color 0.2s, background-color 0.2s;
+      }
+
+      .btn-outline-custom:hover {
+        border-color: rgba(255,255,255,0.2);
+        background-color: var(--bg-btn-secondary);
+        color: var(--text-main);
+      }
+
+      /* Navbar Minimalista */
+      .custom-navbar {
+        background: rgba(7, 10, 26, 0.7) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        color: white !important;
+      }
+
+      .nav-link {
+        color: var(--text-muted) !important;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: white !important;
+      }
+
+      /* Tarjeta Principal y Sub-Tarjetas */
+      .glass-card {
+        background: rgba(17, 24, 39, 0.3);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+      }
+
+      .feature-card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .feature-card:hover {
+        border-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      /* Footer Sticky */
+      footer {
+        border-top: 1px solid var(--border-subtle);
+        background: rgba(7, 10, 26, 0.5);
+      }
+    </style>
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+      <div class="container py-1">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          Proyecto
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item"><a class="nav-link nav-link-custom active" href="#">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="#">Docs</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5 py-3">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-4 mt-auto">
+      <div class="container">
+        <small class="text-muted-soft">© Proyecto — Plantilla de Juliancito • 2026</small>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qy

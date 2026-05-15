@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio — Proyecto Profesional{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-stretch">
+    
+    <div class="col-lg-8">
+        <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column">
+            
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="d-flex align-items-center justify-content-center fw-bold text-white shadow-sm" 
+                         style="width:56px; height:56px; border-radius:14px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); font-size:22px;">
+                        P
+                    </div>
+                    <div>
+                        <h1 class="h2 mb-1 fw-bold tracking-tight">Proyecto de Juliancito</h1>
+                        <p class="mb-0 text-muted-soft fs-6">Interfaz limpia, optimizada y lista para producción</p>
+                    </div>
+                </div>
+
+                <p class="text-muted-soft leading-relaxed fs-5 mb-4">
+                    Bienvenido a la página principal de tu nuevo entorno. Este espacio está diseñado para centralizar tus accesos rápidos, documentar módulos clave y presentar un resumen profesional del estado de tu desarrollo.
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-2 mb-5">
+                    <a href="#" class="btn btn-primary-custom px-4 py-2">Comenzar Ahora</a>
+                    <a href="#" class="btn btn-outline-custom px-4 py-2">Documentación</a>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-3 pt-4 mt-auto" style="border-top: 1px solid var(--border-subtle);">
+                <div class="col">
+                    <div class="feature-card p-3 h-100">
+                        <div class="fw-semibold text-white mb-1 d-flex align-items-center gap-2">
+                            <span style="color: #60a5fa;">●</span> Rápido
+                        </div>
+                        <div class="small text-muted-soft">Optimizado al milisegundo para desarrollo ágil.</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="feature-card p-3 h-100">
+                        <div class="fw-semibold text-white mb-1 d-flex align-items-center gap-2">
+                            <span style="color: #34d399;">●</span> Seguro
+                        </div>
+                        <div class="small text-muted-soft">Estándares y buenas prácticas por defecto.</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="feature-card p-3 h-100">
+                        <div class="fw-semibold text-white mb-1 d-flex align-items-center gap-2">
+                            <span style="color: #a78bfa;">●</span> Extensible
+                        </div>
+                        <div class="small text-muted-soft">Estructura modular lista para añadir apps.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <aside class="col-lg-4">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="mb-0 fw-bold">Estado del Sistema</h5>
+                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1">Activo</span>
+                </div>
+                
+                <div class="p-3 rounded-3 mb-3" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-subtle);">
+                    <div class="small text-muted-soft mb-1">Entorno actual</div>
+                    <div class="fw-medium font-monospace text-info fs-6">Desarrollo (Django Templates)</div>
+                </div>
+
+                <p class="small text-muted-soft mb-0 leading-relaxed">
+                    Tu servidor está respondiendo correctamente. Puedes empezar creando una nueva aplicación usando <code class="text-white-50 fs-7">python manage.py startapp</code>.
+                </p>
+            </div>
+
+            <div class="pt-4 mt-4" style="border-top: 1px solid var(--border-subtle);">
+                <div class="d-flex align-items-center gap-2 text-muted-soft small">
+                    <div class="spinner-grow spinner-grow-sm text-primary" role="status" style="width: 10px; height: 10px;"></div>
+                    <span>Listo para recibir nuevas rutas</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+</div>
+{% endblock %}
